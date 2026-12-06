@@ -16,6 +16,10 @@ on:
         description: Build and release even if there's no new Firefox
         type: boolean
         default: false
+      use_build:
+        description: Release the build from this run number instead of building again (optional)
+        type: string
+        default: ''
 
 concurrency:
   group: release
@@ -66,7 +70,7 @@ jobs:
 
   build:
     needs: check
-    if: needs.check.outputs.build == 'true'
+    if: needs.check.outputs.build == 'true' && !inputs.use_build
     uses: ./.github/workflows/build.yml
     with:
       platform: windows-arm64
@@ -74,9 +78,13 @@ jobs:
 
   release:
     needs: [check, build]
+    if: >-
+      always() && needs.check.outputs.build == 'true' &&
+      (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.use_build))
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
@@ -84,16 +92,18 @@ jobs:
         with:
           name: hydrogen-windows-arm64
           path: downloaded
+          run-id: ${{ inputs.use_build || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Gather the release files
         run: |
-          mkdir assets
+          mkdir dist
           zip="$(ls downloaded/hydrogen-*.zip | grep -v xpt_artifacts | head -n1)"
           [[ -n $zip ]] || { echo "::error::no hydrogen zip in the build"; exit 1; }
-          cp "$zip" assets/hydrogen-windows-arm64.zip
-          cp windows/hydrogen-update.ps1 assets/
-          (cd assets && sha256sum hydrogen-windows-arm64.zip hydrogen-update.ps1 > SHA256SUMS)
-          cat assets/SHA256SUMS
+          cp "$zip" dist/hydrogen-windows-arm64.zip
+          cp windows/hydrogen-update.ps1 dist/
+          (cd dist && sha256sum hydrogen-windows-arm64.zip hydrogen-update.ps1 > SHA256SUMS)
+          cat dist/SHA256SUMS
 
       - name: Move FIREFOX_VERSION up
         env:
@@ -124,7 +134,7 @@ jobs:
 
           Or download \`hydrogen-windows-arm64.zip\`, unzip it and run \`hydrogen\\hydrogen.exe\`.
           EOF
-          gh release create "$TAG" assets/* \
+          gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$(git rev-parse HEAD)" \
             --title "Hydrogen ${VERSION}" \
@@ -135,6 +145,7 @@ jobs:
   # way a user would, and checks that it worked.
   try-updater:
     needs: release
+    if: always() && needs.release.result == 'success'
     runs-on: windows-11-arm
     timeout-minutes: 20
     steps:
