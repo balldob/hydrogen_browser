@@ -113,9 +113,10 @@ cmd_prepare() {
   rm -rf "$SRC/browser/branding/hydrogen"
   cp -R "$ROOT/branding/hydrogen" "$SRC/browser/branding/hydrogen"
 
-  log "adding Hydrogen's start page, theme and policies…"
+  log "adding Hydrogen's start page, theme, Tailscale button and policies…"
   mkdir -p "$SRC/browser/base/content/hydrogen"
   cp "$ROOT/hydrogen/newtab.html" "$SRC/browser/base/content/hydrogen/newtab.html"
+  cp "$ROOT/hydrogen/tailscale.sys.mjs" "$ROOT/hydrogen/tailscale.svg" "$SRC/browser/base/content/hydrogen/"
   cp "$ROOT/hydrogen/hydrogen.css" "$SRC/browser/themes/shared/hydrogen.css"
   cp "$ROOT/hydrogen/policies.json" "$SRC/browser/app/distribution/policies.json"
 

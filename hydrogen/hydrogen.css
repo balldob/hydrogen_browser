@@ -98,3 +98,111 @@
 :root[privatebrowsingmode="temporary"] #navigator-toolbox {
   box-shadow: inset 0 2px 0 #b28cff !important;
 }
+
+/* Tailscale button (hydrogen/tailscale.sys.mjs). */
+#hydrogen-tailscale-button {
+  list-style-image: url("chrome://browser/content/hydrogen/tailscale.svg");
+}
+#hydrogen-tailscale-button[tsstate="connected"] {
+  --toolbarbutton-icon-fill: var(--hydrogen-glow) !important;
+}
+#hydrogen-tailscale-button[tsexitnode] .toolbarbutton-icon {
+  filter: drop-shadow(0 0 3px var(--hydrogen-glow));
+}
+#hydrogen-tailscale-view {
+  min-width: 320px;
+}
+.hydrogen-ts-body {
+  padding-block: 8px;
+}
+.hydrogen-ts-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px 8px;
+}
+.hydrogen-ts-title {
+  font-weight: 600;
+  font-size: 1.1em;
+}
+.hydrogen-ts-sub,
+.hydrogen-ts-note,
+.hydrogen-ts-ip {
+  color: var(--hydrogen-muted);
+}
+.hydrogen-ts-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--hydrogen-muted);
+}
+.hydrogen-ts-dot[tsstate="connected"] {
+  background: var(--hydrogen-glow);
+  box-shadow: 0 0 8px var(--hydrogen-glow);
+}
+.hydrogen-ts-dot[tsstate="error"] {
+  background: #ff7a8a;
+}
+.hydrogen-ts-heading {
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hydrogen-muted);
+  margin: 6px 16px 4px;
+}
+.hydrogen-ts-note {
+  margin: 2px 16px 8px;
+  max-width: 300px;
+  white-space: pre-wrap;
+}
+.hydrogen-ts-error {
+  color: #ff9aa6;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+.hydrogen-ts-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+.hydrogen-ts-row {
+  padding-inline-end: 8px;
+}
+.hydrogen-ts-device::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-inline-end: 10px;
+  background: var(--hydrogen-surface-3);
+}
+.hydrogen-ts-device[tsonline="true"]::before {
+  background: #5be3a2;
+}
+.hydrogen-ts-device:not([tsonline="true"]) {
+  color: var(--hydrogen-muted);
+}
+.hydrogen-ts-ip {
+  font-family: monospace;
+  font-size: 0.9em;
+  margin-inline: 6px;
+}
+.hydrogen-ts-copy {
+  list-style-image: url("chrome://global/skin/icons/edit-copy.svg");
+  -moz-context-properties: fill;
+  fill: currentColor;
+  min-width: 0;
+  padding: 4px !important;
+}
+.hydrogen-ts-copy > .toolbarbutton-text {
+  display: none;
+}
+.hydrogen-ts-primary {
+  margin-inline: 8px;
+  justify-content: center;
+  background: var(--hydrogen-glow) !important;
+  color: #04101f !important;
+  font-weight: 600;
+  border-radius: 8px;
+}

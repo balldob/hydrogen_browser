@@ -18,6 +18,7 @@ after small changes take minutes.
 | Look | Deep-navy surfaces with an ice-blue glow, rounded tabs and a pill-shaped address bar |
 | Start page | Built into the browser as `about:newtab` / `about:home`: your own shortcuts, a greeting, a choice of search engine and accent colours (Hydrogen, Deuterium, Tritium, Plasma, Ice) |
 | Privacy | Strict tracking protection, HTTPS-only mode, Global Privacy Control, DuckDuckGo by default, no telemetry, studies, Pocket or sponsored content, and uBlock Origin installed on first run |
+| Tailscale | A toolbar button that lists the devices on your tailnet: open one, copy its address, pick an exit node, connect or disconnect (see below) |
 | Updates | Automatic: when Mozilla releases a new Firefox ESR, GitHub builds a new Hydrogen on it and installed copies update themselves (see below). Mozilla's own updater is off, since it would turn Hydrogen back into Firefox |
 
 ## Install on Windows (updates itself)
@@ -44,6 +45,25 @@ Hydrogen doesn't have a release for it yet, it builds Hydrogen on it, publishes 
 up, then installs the release on a Windows on ARM machine to check the updater works. If a new
 Firefox needs changes to Hydrogen's patches, the build fails, GitHub emails you, and nothing is
 released. You can also start it by hand from **Actions → Release Hydrogen → Run workflow**.
+
+## Tailscale
+
+If you use [Tailscale](https://tailscale.com), the button with three linked dots on the toolbar
+shows your tailnet. It lights up blue when Tailscale is connected (and glows when you're browsing
+through an exit node). Click it to:
+
+- see your devices, with a green dot for the ones that are online;
+- open a device in a new tab (`http://<device>.<tailnet>.ts.net/`). Hydrogen's HTTPS-only mode is
+  relaxed for that device until you quit, since home servers and routers usually only speak http;
+- copy a device's Tailscale IP;
+- pick an **exit node**, to browse through one of your own devices (that's for the whole
+  computer, not just Hydrogen);
+- connect, disconnect, or open the Tailscale admin console.
+
+Hydrogen does this by running the `tailscale` command from the Tailscale app you already have
+installed; it doesn't sign in to Tailscale itself. If Tailscale isn't installed, the button
+offers a download link. Don't want the button? Right-click it and choose **Remove from Toolbar**,
+or set `hydrogen.tailscale.enabled` to `false` in `about:config`.
 
 ## Get a build without compiling (GitHub Actions)
 
@@ -91,7 +111,7 @@ way to get a Windows on ARM build.
 FIREFOX_VERSION         the Firefox release Hydrogen is built from (153.8.0esr)
 hydrogen.sh             fetch / prepare / bootstrap / build / run / package
 branding/hydrogen/      name, icons, installer art and default settings (browser/branding/hydrogen)
-hydrogen/               start page, theme stylesheet and policies, copied into the source
+hydrogen/               start page, theme, Tailscale button and policies, copied into the source
 patches/                small changes to Firefox's code that hook those files in
 mozconfigs/             build options (app name, branding, no updater or crash reporter)
 tools/make-branding.js  renders every image in branding/hydrogen from assets/hydrogen.svg
@@ -105,6 +125,8 @@ The patches:
   (set `hydrogen.newtab.enabled` to `false` in `about:config` to get Firefox's page back).
 - `0002-hydrogen-theme` adds the ice-blue theme to the browser window's stylesheet.
 - `0003-hydrogen-policies` ships Hydrogen's enterprise policies in every build.
+- `0004-hydrogen-vendor` puts Hydrogen's name on the app's vendor and profile folders.
+- `0005-hydrogen-tailscale` adds the Tailscale button (`hydrogen/tailscale.sys.mjs`) to every window.
 
 To change the logo, edit `assets/hydrogen.svg` and run `node tools/make-branding.js`. To change
 build options for just your machine, put them in `mozconfigs/local` (it isn't committed).

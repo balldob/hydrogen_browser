@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="context-fill" fill-opacity="context-fill-opacity">
+  <!-- Three linked devices: Hydrogen's Tailscale button. -->
+  <path d="M4.6 5.2 7 10.6M11.4 5.2 9 10.6M5.5 3.5h5" stroke="context-fill" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <circle cx="3.5" cy="3.5" r="2.3"/>
+  <circle cx="12.5" cy="3.5" r="2.3"/>
+  <circle cx="8" cy="12.5" r="2.3"/>
+</svg>

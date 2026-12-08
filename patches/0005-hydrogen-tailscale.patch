@@ -1,0 +1,31 @@
+diff -ruN a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
+--- a/browser/base/content/browser-init.js	2026-12-08 16:10:56.857140549 +0000
++++ b/browser/base/content/browser-init.js	2026-12-08 16:10:56.865240090 +0000
+@@ -491,6 +491,15 @@
+ 
+     this._handleURIToLoad();
+ 
++    // Hydrogen: the Tailscale toolbar button.
++    try {
++      ChromeUtils.importESModule(
++        "chrome://browser/content/hydrogen/tailscale.sys.mjs"
++      ).HydrogenTailscale.init();
++    } catch (e) {
++      console.error("Hydrogen: couldn't set up the Tailscale button", e);
++    }
++
+     Services.obs.addObserver(gIdentityHandler, "perm-changed");
+     Services.obs.addObserver(gRemoteControl, "devtools-socket");
+     Services.obs.addObserver(gRemoteControl, "marionette-listening");
+diff -ruN a/browser/base/jar.mn b/browser/base/jar.mn
+--- a/browser/base/jar.mn	2026-12-08 16:10:56.855365778 +0000
++++ b/browser/base/jar.mn	2026-12-08 16:10:56.859021073 +0000
+@@ -32,6 +32,8 @@
+         content/browser/aboutTabCrashed.xhtml         (content/aboutTabCrashed.xhtml)
+         content/browser/blanktab.html                 (content/blanktab.html)
+         content/browser/hydrogen/newtab.html          (content/hydrogen/newtab.html)
++        content/browser/hydrogen/tailscale.sys.mjs    (content/hydrogen/tailscale.sys.mjs)
++        content/browser/hydrogen/tailscale.svg        (content/hydrogen/tailscale.svg)
+         content/browser/browser.js                    (content/browser.js)
+ *       content/browser/browser.xhtml                 (content/browser.xhtml)
+         content/browser/browser-a11yUtils.js          (content/browser-a11yUtils.js)
